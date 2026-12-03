@@ -1,248 +1,358 @@
-\# Student Organization Management System
+# Student Organization Management System
+
+**CSC 315 – Introduction to Database Systems**  
+**Louisiana State University Shreveport**  
+**Fall 2026 – Final Project (PM4)**
+
+**Developed by:** Bailey French  
+**Email:** smithb35@lsus.edu
+
+## Project Overview
+
+The Student Organization Management System is a database application developed for CSC 315 at Louisiana State University Shreveport.
+
+The purpose of this project is to provide a way for student organizations to manage their members, events, attendance, payments, service opportunities, and officer positions in one centralized database.
+
+The application uses MySQL to store and organize information and Python to provide a command-line interface. Users can complete common organization management tasks without writing SQL statements directly.
+
+The project was developed across four milestones, with PM4 focusing on completing the application, improving error handling, and documenting its functionality.
+
+## Technologies Used
+
+| Technology | Version / Purpose |
+|---|---|
+| MySQL | 8.0.46 – Database Management System |
+| Python | 3.15.2 – Application Programming Language |
+| mysql-connector-python | 26.10.0 – Database Connection Driver |
+| MySQL Workbench | Database Management and SQL Execution |
+| Visual Studio Code | Code Development |
+| GitHub | Version Control and Project Submission |
+| Command-Line Interface | User Interface |
+
+## Database Design
 
+The database is named `student_org_management` and contains eight tables.
 
+| Table | Purpose |
+|---|---|
+| Member | Stores student organization member information |
+| Event | Stores organization events and their assigned managers |
+| Attendance | Tracks member attendance at events |
+| Payment | Records member payments and dues |
+| ServiceOpportunity | Stores available community service opportunities |
+| MemberService | Records service hours completed by members |
+| OfficerPosition | Stores available organization officer positions |
+| MemberOfficerPosition | Tracks members assigned to officer positions |
 
-This project is a MySQL database and Python application created for CSC 315. The purpose of the project is to help manage information for a student organization, including members, events, attendance, dues payments, service opportunities, service hours, and officer positions.
+### Database Views
 
+The database includes three views:
 
+- **MemberSummary:** Displays member information, attendance counts, and service hours.
+- **EventAttendanceSummary:** Displays event attendance totals.
+- **ServiceHoursSummary:** Calculates total service hours for members.
 
-\## Database
+### Database Integrity
 
+The database includes primary keys, foreign keys, UNIQUE constraints, and CHECK constraints.
 
+These features help prevent duplicate records, maintain relationships between tables, and restrict invalid information.
 
-The database is named `student\_org\_management` and was created and tested using MySQL and MySQL Workbench.
+The Attendance table uses a composite primary key consisting of `member_id` and `event_id`.
 
+The database also uses referential actions such as CASCADE, RESTRICT, and SET NULL.
 
+## Application Features
 
-The database contains the following tables:
+The application provides 15 numbered menu options.
 
+| Option | Feature | Description |
+|---|---|---|
+| 1 | Add New Member | Adds a new student organization member |
+| 2 | Update Member Information | Updates an existing member's information |
+| 3 | View All Members | Displays member records |
+| 4 | View Event Attendance | Displays attendance totals for events |
+| 5 | View Service Hours | Displays total service hours for a selected member |
+| 6 | View Payment Summary | Displays member payment summaries |
+| 7 | Create Event | Adds a new organization event |
+| 8 | Record Event Attendance | Records a member's attendance at an event |
+| 9 | Record Payment | Records member payments and dues |
+| 10 | View Semester Payment Status | Displays member payment statuses for a semester |
+| 11 | Create Service Opportunity | Adds a new service opportunity |
+| 12 | Record Service Hours | Records hours completed by members |
+| 13 | Assign Officer Position | Assigns a member to an officer position |
+| 14 | View Semester Dues Total | Calculates dues collected during a semester |
+| 15 | Delete Attendance Record | Deletes a selected attendance record after confirmation |
+| 0 | Exit | Closes the application |
 
+## Project Structure
 
-\- Member
+```text
+CSC315-Student-Organization-Database/
+│
+├── src/
+│   ├── main.py
+│   └── database.py
+│
+├── sql/
+│   ├── schema.sql
+│   ├── data.sql
+│   ├── queries.sql
+│   └── tests.sql
+│
+├── docs/
+│   └── PM4.pdf
+│
+├── config.example.ini
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
-\- Event
+### File Descriptions
 
-\- Attendance
+**src/main.py**  
+Contains the command-line menu, user prompts, input validation, and application navigation.
 
-\- Payment
+**src/database.py**  
+Contains the database connection functions and SQL operations used by the application.
 
-\- ServiceOpportunity
+**sql/schema.sql**  
+Creates the database, tables, relationships, constraints, and views.
 
-\- MemberService
+**sql/data.sql**  
+Contains sample data used to populate the database.
 
-\- OfficerPosition
+**sql/queries.sql**  
+Documents SQL queries for the functional requirements and application operations.
 
-\- MemberOfficerPosition
+**sql/tests.sql**  
+Contains SQL statements used to test database integrity and constraints.
 
+**config.example.ini**  
+Provides an example of the required database connection configuration.
 
+**requirements.txt**  
+Lists the Python packages required to run the application.
 
-\## Project Files
+**docs/PM4.pdf**  
+Contains the final project report, application walkthrough, and testing documentation.
 
+## Installation and Setup
 
+### Step 1: Clone or Download the Repository
 
-\### SQL
+Clone the project using Git:
 
+```bash
+git clone https://github.com/baileynichole819/CSC315-Student-Organization-Database.git
+```
 
+Move into the project folder:
 
-\- `sql/schema.sql` - Creates the database tables, primary keys, foreign keys, constraints, and views.
+```bash
+cd CSC315-Student-Organization-Database
+```
 
-\- `sql/data.sql` - Contains sample data used to populate and test the database.
+Alternatively, download the repository as a ZIP file from GitHub and extract it.
 
-\- `sql/queries.sql` - Contains SQL statements used to implement the functional requirements from Project Milestone 1.
+### Step 2: Install Requirements
 
-\- `sql/tests.sql` - Contains positive and negative tests used to verify database constraints and integrity.
+Install Python and MySQL if they are not already installed.
 
+Install the MySQL Connector package:
 
+```bash
+python -m pip install mysql-connector-python
+```
 
-\### Python
+If `requirements.txt` is available, dependencies can also be installed using:
 
+```bash
+python -m pip install -r requirements.txt
+```
 
+### Step 3: Create the Database
 
-\- `src/main.py` - Contains the command-line menu and handles user input.
+Open MySQL Workbench and connect to your MySQL server.
 
-\- `src/database.py` - Connects to MySQL and contains the database operations.
+Open and execute:
 
-\- `requirements.txt` - Lists the Python package needed to run the application.
+```text
+sql/schema.sql
+```
 
-\- `config.ini` - Stores local MySQL connection settings. This file is not uploaded to GitHub.
+This creates the `student_org_management` database, its tables, constraints, and views.
 
+**Warning:** The schema script contains DROP statements and will remove existing project tables and their data when rerun. Use a fresh or disposable project database when resetting the application.
 
+Next, open and execute:
 
-\### Diagrams
+```text
+sql/data.sql
+```
 
+This inserts the sample records used by the application.
 
+### Step 4: Configure the Database Connection
 
-The revised E-R diagram for Project Milestone 2 is included in the repository.
+Copy `config.example.ini` and rename the copy to:
 
+```text
+config.ini
+```
 
+Update the configuration using your own MySQL credentials.
 
-\## Functional Requirements
+Example:
 
+```ini
+[mysql]
+host = localhost
+user = root
+password = YOUR_PASSWORD
+database = student_org_management
+port = 3306
+```
 
+Replace `YOUR_PASSWORD` with the password for your local MySQL account.
 
-The database supports adding and updating members, creating and managing events, recording attendance, recording dues payments, checking dues status, managing service opportunities and hours, assigning officer positions, and displaying attendance and dues totals.
+The `config.ini` file should remain on your local computer and should not be uploaded to GitHub because it contains private login information.
 
+### Step 5: Run the Application
 
+Open PowerShell or another terminal in the project folder.
 
-\## PM3 - Python Database Application
+Run:
 
+```bash
+python src/main.py
+```
 
+The application will display the main menu.
 
-For Project Milestone 3, a Python command-line application was created to interact with the MySQL database.
+Enter the number corresponding to the operation you want to perform.
 
+Follow the prompts and enter the required information.
 
+Enter `0` to exit the application.
 
-The application includes six menu options:
+## How the Application Works
 
+The application follows a simple structure.
 
+1. The user selects an option from the main menu.
+2. The program asks for the information required for that operation.
+3. The application validates the input.
+4. A function in `database.py` executes the corresponding SQL query.
+5. MySQL processes the request.
+6. The program displays the result or an error message.
 
-1\. Add New Member - Inserts a new member into the database.
+The application uses parameterized SQL statements with `%s` placeholders to separate user input from SQL commands.
 
-2\. Update Member Information - Updates a member's email, phone number, and membership status.
+Data-changing operations use database transactions so successful changes can be committed and failed changes can be rolled back.
 
-3\. View All Members - Displays members in alphabetical order.
+## Input Validation and Error Handling
 
-4\. View Event Attendance - Displays events and their attendance counts.
+The application includes validation and error handling for common problems, including:
 
-5\. View Service Hours - Displays the total service hours completed by each member.
+- Invalid numeric IDs
+- Incorrect date formats
+- Missing required information
+- Duplicate records
+- Foreign key violations
+- Invalid payment amounts or service hours
+- Database connection failures
+- Canceled DELETE operations
 
-6\. View Payment Summary - Displays the number of payments and total recorded payment amounts for each member.
+For example, the Delete Attendance Record option asks the user to confirm the deletion before executing the SQL statement.
 
+If the user declines, the operation is canceled.
 
+## Testing
 
-The application uses parameterized SQL queries and includes error handling for invalid input and database errors.
+The project includes database integrity tests and application-level robustness testing.
 
+### Database Testing
 
+The `sql/tests.sql` file is used to test database constraints and relationships.
 
-\## Installation Instructions
+The database design includes:
 
+- Primary key constraints
+- Foreign key constraints
+- UNIQUE constraints
+- CHECK constraints
+- Referential actions
 
+### Application Robustness Tests
 
-1\. Install Python 3 and MySQL.
+The PM4 testing plan includes six tests:
 
-2\. Download the project files.
+| Test | Purpose |
+|---|---|
+| SQL Injection | Verify that SQL-like input is treated as data |
+| Constraint Violation | Verify that duplicate or invalid records are rejected |
+| Invalid Input | Verify that incorrect input is handled before SQL execution |
+| Empty Result | Verify that searches with no matching records are handled |
+| Declined DELETE Confirmation | Verify that canceled deletions do not change data |
+| Failed Database Connection | Verify that connection failures produce readable errors |
 
-3\. Open MySQL Workbench.
+The final report in `docs/PM4.pdf` contains the walkthrough and recorded testing evidence.
 
-4\. Run `sql/schema.sql` to create the database.
+## Project Development
 
-5\. Run `sql/data.sql` to insert sample records.
+### PM1: Initial Database Design
 
-6\. Open PowerShell in the main project folder.
+The first milestone focused on identifying the application's requirements and designing the initial database.
 
-7\. Install the required Python package:
+### PM2: Database Implementation
 
+The second milestone focused on creating SQL tables, relationships, constraints, queries, and sample data.
 
+### PM3: Application Prototype
 
-&#x20;  python -m pip install -r requirements.txt
+The third milestone focused on connecting Python to MySQL and developing the initial command-line application.
 
+The prototype included operations for adding and updating members and viewing organization information.
 
+### PM4: Final Application
 
-\## Database Configuration
+The final milestone focused on expanding the application to include the remaining functional requirements.
 
+Additional operations were added for event management, attendance, payments, service opportunities, service hours, officer assignments, and attendance deletion.
 
+The project also included improvements to validation, error handling, and documentation.
 
-Create a file named `config.ini` in the main project folder.
+## Limitations and Future Improvements
 
+The application currently uses a command-line interface and requires users to enter certain record IDs manually.
 
+Future improvements could include:
 
-Add the following information:
+- A graphical user interface
+- User accounts and role-based permissions
+- Better member and event search features
+- Additional reporting options
+- Automated testing
+- Exporting reports to PDF or Excel
 
+These improvements would make the system more accessible and practical for student organization officers.
 
+## Final Project Report
 
-&#x20;   \[mysql]
+The final PM4 report is available in:
 
-&#x20;   host = localhost
+`docs/PM4.pdf`
 
-&#x20;   port = 3306
+The report includes the final database design, operation map, application walkthrough, robustness testing, and project reflection.
 
-&#x20;   user = YOUR\_MYSQL\_USERNAME
+## Author
 
-&#x20;   password = YOUR\_MYSQL\_PASSWORD
+**Bailey French**  
+Louisiana State University Shreveport  
+CSC 315 – Introduction to Database Systems  
+Fall 2026
 
-&#x20;   database = student\_org\_management
-
-
-
-Replace the username and password with your own MySQL credentials.
-
-
-
-The `config.ini` file should not be uploaded to GitHub because it contains private database login information.
-
-
-
-\## Running the Application
-
-
-
-1\. Open PowerShell.
-
-2\. Navigate to the project's `src` folder.
-
-3\. Run the following command:
-
-
-
-&#x20;  python main.py
-
-
-
-4\. Select an option from the menu.
-
-5\. Follow the instructions displayed.
-
-6\. Enter 0 to exit the program.
-
-
-
-\## Testing
-
-
-
-The database was tested using valid and invalid data. Tests were performed for primary and foreign key relationships, unique member emails, and payment amount constraints.
-
-
-
-The Python application was also tested by:
-
-
-
-\- Adding a new member.
-
-\- Updating an existing member.
-
-\- Displaying all members.
-
-\- Displaying event attendance.
-
-\- Displaying service hours.
-
-\- Displaying payment summaries.
-
-\- Entering an invalid menu option.
-
-\- Entering a nonnumeric member ID.
-
-
-
-The application successfully returned to the main menu after invalid input without crashing.
-
-
-
-\## Author
-
-
-
-Bailey Smith
-
-
-
-CSC 315
-
-
-
-Louisiana State University Shreveport
-
-
-
+**GitHub Repository:**  
+https://github.com/baileynichole819/CSC315-Student-Organization-Database
